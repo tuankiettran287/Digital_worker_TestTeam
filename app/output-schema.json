@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "summary": {"type": "string"},
+    "markdown": {"type": "string"},
+    "missing_information": {"type": "array", "items": {"type": "string"}},
+    "evidence": {"type": "array", "items": {"type": "string"}},
+    "team_decision": {
+      "type": "object",
+      "properties": {
+        "outcome": {
+          "type": "string",
+          "enum": ["ready", "approve", "revise", "product_bug", "automation_issue", "flaky", "infrastructure", "unknown", "requirements"]
+        },
+        "reason": {"type": "string"}
+      },
+      "required": ["outcome", "reason"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["summary", "markdown", "missing_information", "evidence", "team_decision"],
+  "additionalProperties": false
+}

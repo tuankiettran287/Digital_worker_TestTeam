@@ -1,0 +1,30 @@
+{
+  "automation": {
+    "enabled": true,
+    "base_branch": "",
+    "workdir": ".",
+    "allowed_paths": [
+      "tests/**",
+      "test/**",
+      "e2e/**",
+      "automation/**",
+      "src/test/**"
+    ],
+    "setup_commands": [
+      [
+        "npm",
+        "ci"
+      ]
+    ],
+    "test_commands": [
+      [
+        "npx",
+        "--no-install",
+        "playwright",
+        "test"
+      ]
+    ],
+    "timeout_seconds": 600,
+    "max_fix_rounds": 2
+  }
+}

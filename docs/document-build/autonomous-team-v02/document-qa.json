@@ -1,0 +1,62 @@
+{
+  "document": "F:\\Digital_worker\\Digital Worker Testing - Tu chu va phoi hop v0.2.docx",
+  "sha256": "ece5f711022e42e7892961301e711611a8e4c3e69788492eed3bf7c2e1ff0114",
+  "native_editable_text_and_tables": true,
+  "document_protection": false,
+  "acceptance_requirement_ids": [
+    "FR-AUT-01",
+    "FR-AUT-02",
+    "FR-AUT-03",
+    "FR-AUT-04",
+    "FR-AUT-05",
+    "FR-AUT-06",
+    "FR-AUT-07",
+    "FR-AUT-08",
+    "FR-AUT-09",
+    "FR-AUT-10"
+  ],
+  "test_references_checked": [
+    "test_all_six_workers_finish_their_own_responsibility_and_handoff",
+    "test_ambiguous_review_does_not_approve_automation",
+    "test_automation_failure_routes_to_maintenance_without_faking_test_approval",
+    "test_configured_cycle_is_escalated_to_person",
+    "test_confirmed_delivery_finalization_has_bounded_retries",
+    "test_daily_report_and_weekly_strategy_are_deduplicated",
+    "test_dw_publication_preserves_notes_and_ignores_generated_report_on_sync",
+    "test_existing_backlog_is_baselined_until_content_changes",
+    "test_hop_limit_routes_to_validator",
+    "test_human_receipt_requires_scope_and_explicit_acceptance",
+    "test_legacy_four_field_result_is_preserved_without_inventing_a_decision",
+    "test_malformed_decisions_and_model_selected_recipients_are_rejected",
+    "test_pause_recipient_and_route_override_are_recoverable",
+    "test_prompt_loads_current_skill_and_fails_when_missing",
+    "test_rebind_takes_new_baseline_and_never_reuses_old_test_approval",
+    "test_source_change_invalidates_multihop_delivery_before_effect",
+    "test_story_is_designed_reviewed_and_automated_without_human_kickoff",
+    "test_team_policy_can_route_to_github_human_and_disabled_means_review",
+    "test_test_review_rework_stops_at_bounded_rounds_and_escalates",
+    "test_work_posts_one_marked_comment_without_changing_source_or_existing_comments",
+    "test_work_reconciles_lost_post_and_assignment_responses_without_duplicate_effects",
+    "test_work_requires_confirmed_additive_assignment",
+    "test_worker_skill_metadata_matches_real_file"
+  ],
+  "missing_test_functions": [],
+  "genuine_skills_loaded": 6,
+  "all_skill_hashes_match": true,
+  "render": {
+    "canonical_attempt": "render_docx.py failed because Windows runtime has no soffice.exe",
+    "fallback": "Microsoft Word PDF export and bundled Poppler pdftoppm at 140 DPI",
+    "word_page_count": 7,
+    "png_count": 7,
+    "all_pages_visually_inspected": [
+      "page-1.png",
+      "page-2.png",
+      "page-3.png",
+      "page-4.png",
+      "page-5.png",
+      "page-6.png",
+      "page-7.png"
+    ],
+    "visual_result": "All seven pages are readable with Vietnamese accents, no clipping, no overlap, intact tables, and consistent footers"
+  }
+}

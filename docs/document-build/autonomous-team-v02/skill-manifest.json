@@ -1,0 +1,41 @@
+{
+  "captured_at": "2026-11-23T15:03:37.373155+00:00",
+  "skills": [
+    {
+      "worker_id": "DW-T01",
+      "path": ".agents/skills/dw-t01/SKILL.md",
+      "sha256": "d56333624a9e97b657d008b71170bc2e2132e0a464424fbb2198b1028c70e735",
+      "bytes": 4043
+    },
+    {
+      "worker_id": "DW-L01",
+      "path": ".agents/skills/dw-l01/SKILL.md",
+      "sha256": "190a8eb7150f99c644d3d5ba06b59647a7c52a61416de247fbcd3880001961a2",
+      "bytes": 4890
+    },
+    {
+      "worker_id": "DW-A01",
+      "path": ".agents/skills/dw-a01/SKILL.md",
+      "sha256": "08c8ddd35dee05c230b41f1d6e33fa614edb00657dc4ceb1f9d282882cf7ed7a",
+      "bytes": 4734
+    },
+    {
+      "worker_id": "DW-A02",
+      "path": ".agents/skills/dw-a02/SKILL.md",
+      "sha256": "da7f5b5577fd241db620892974449f056e6b783e8265ca065befc893363ee729",
+      "bytes": 4663
+    },
+    {
+      "worker_id": "DW-T02",
+      "path": ".agents/skills/dw-t02/SKILL.md",
+      "sha256": "7b2d6b369dcb48277296bd4dcffa9b65041fe0a76cfd9676dc7c08f1ed8b4f8a",
+      "bytes": 4358
+    },
+    {
+      "worker_id": "DW-M01",
+      "path": ".agents/skills/dw-m01/SKILL.md",
+      "sha256": "9cf018f44e5df5a612fc40a45738214a07e7a0ce6e3109b5cd45295bae6215e6",
+      "bytes": 4033
+    }
+  ]
+}

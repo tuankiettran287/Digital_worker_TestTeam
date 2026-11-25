@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Đội ngũ nhân viên số | Bàn làm việc kiểm thử</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Đội ngũ nhân viên số, trang chính">
+        <span class="brand-mark" aria-hidden="true">DW</span>
+        <span>Nhân viên số <small>Vận hành kiểm thử</small></span>
+      </a>
+      <div id="session" class="session" hidden>
+        <span id="session-name"></span>
+        <button id="logout" class="button button-on-dark" type="button">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section id="login" class="login-panel panel" hidden>
+      <h1>Đăng nhập</h1>
+      <p>Dùng mã truy cập để mở bàn làm việc kiểm thử.</p>
+      <form id="login-form">
+        <label for="token">Mã truy cập</label>
+        <input id="token" name="token" type="password" autocomplete="current-password" required>
+        <button class="button primary" type="submit">Đăng nhập</button>
+      </form>
+    </section>
+    <div id="workspace" hidden>
+      <nav class="workspace-nav" aria-label="Bàn làm việc">
+        <button id="team-tab" class="nav-tab" type="button" aria-controls="team-page" aria-current="page">Đội ngũ</button>
+        <button id="projects-tab" class="nav-tab" type="button" aria-controls="projects-page">Dự án</button>
+        <button id="handoffs-tab" class="nav-tab" type="button" aria-controls="handoffs-page">Phối hợp <span id="handoffs-count" class="inbox-count" hidden></span></button>
+        <button id="inbox-tab" class="nav-tab" type="button" aria-controls="inbox-page">Thông báo <span id="inbox-count" class="inbox-count" hidden></span></button>
+      </nav>
+      <section id="team-page" aria-labelledby="team-title">
+        <div class="workspace-heading team-heading">
+          <div>
+            <h1 id="team-title">Đội ngũ kiểm thử</h1>
+            <p id="team-summary" class="muted" aria-live="polite"></p>
+          </div>
+          <button id="refresh-team" class="button" type="button">Làm mới</button>
+        </div>
+        <div id="employee-grid" class="employee-grid"></div>
+      </section>
+      <section id="handoffs-page" aria-labelledby="handoffs-title" hidden>
+        <div class="workspace-heading">
+          <div>
+            <h1 id="handoffs-title">Phối hợp với đồng nghiệp</h1>
+            <p class="muted">DW tự xử lý và bàn giao theo bổ nhiệm. Theo dõi phần việc tiếp theo hoặc tiếp nhận việc được giao cho bạn.</p>
+          </div>
+          <button id="refresh-handoffs" class="button" type="button">Làm mới</button>
+        </div>
+        <div class="filters handoff-filters">
+          <label>Dự án <select id="handoff-project-filter"><option value="">Tất cả dự án</option></select></label>
+          <label>Phần việc <select id="handoff-view-filter"><option value="open">Đang phối hợp</option><option value="mine">Cần tôi xử lý</option><option value="all">Tất cả bàn giao</option></select></label>
+        </div>
+        <p id="handoffs-summary" class="muted handoff-summary" role="status">Đang tải bàn giao…</p>
+        <ul id="handoffs-list" class="handoff-list"></ul>
+        <p id="handoffs-empty" class="panel empty" hidden></p>
+      </section>
+      <section id="inbox-page" aria-labelledby="inbox-title" hidden>
+        <div class="workspace-heading">
+          <div>
+            <h1 id="inbox-title">Thông báo</h1>
+            <p id="inbox-summary" class="muted" role="status"></p>
+          </div>
+        </div>
+        <ul id="inbox-list" class="inbox-list"></ul>
+      </section>
+      <section id="projects-page" aria-labelledby="projects-title" hidden>
+      <div class="workspace-heading">
+        <div>
+          <h1 id="projects-title">Dự án kiểm thử</h1>
+          <p id="health" class="muted"></p>
+        </div>
+        <div id="project-actions" class="actions">
+          <label id="switch-project">Dự án hiện tại <select id="project-select"></select></label>
+          <button id="new-project" class="button primary" type="button">Tạo dự án</button>
+        </div>
+      </div>
+      <section id="empty-project" class="panel empty" hidden>
+        <h2>Chưa có dự án</h2>
+        <p id="empty-text"></p>
+        <button id="empty-create" class="button primary" type="button">Tạo dự án đầu tiên</button>
+      </section>
+      <div id="project-content" hidden>
+        <nav class="section-nav" aria-label="Nội dung dự án">
+          <a href="#overview">Tổng quan</a>
+          <a href="#workers">Bổ nhiệm</a>
+          <a href="#queue">Hàng đợi</a>
+        </nav>
+        <section id="overview" class="panel project-panel" aria-labelledby="project-name">
+          <div class="section-heading">
+            <div>
+              <h2 id="project-name"></h2>
+              <p id="repository" class="muted"></p>
+            </div>
+            <div class="actions">
+              <button id="edit-project" class="button" type="button">Sửa cấu hình</button>
+              <button id="sync" class="button" type="button">Kiểm tra GitHub ngay</button>
+            </div>
+          </div>
+          <p id="sync-state" class="muted"></p>
+          <p id="sync-error" class="form-error" hidden></p>
+          <div class="team-coordination">
+            <div class="section-heading">
+              <div><h3>Phối hợp trong đội</h3><p id="team-autonomy-state" class="muted"></p></div>
+              <button id="project-handoffs" class="button" type="button">Xem bàn giao</button>
+            </div>
+            <dl id="team-route-summary" class="route-summary"></dl>
+          </div>
+          <p id="bug-handoff-state" class="muted"></p>
+          <p id="automation-state" class="muted"></p>
+          <p id="review-policy-state" class="muted"></p>
+          <section id="actions-monitor" aria-labelledby="actions-title">
+            <div class="actions-heading">
+              <h3 id="actions-title">DW-A02 · GitHub Actions</h3>
+              <span id="actions-status" class="badge"></span>
+            </div>
+            <p id="actions-watch-meta" class="muted"></p>
+            <p id="actions-watch-error" class="form-error" hidden></p>
+            <p id="actions-empty" class="muted" hidden>Chưa ghi nhận run nào.</p>
+            <details id="actions-recent" class="detail-block" hidden>
+              <summary id="actions-runs-title">Run gần đây</summary>
+              <ul id="actions-runs" class="actions-run-list"></ul>
+            </details>
+          </section>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section id="workers" aria-labelledby="workers-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="workers-title">Bổ nhiệm nhân viên số</h2>
+              <p id="worker-summary" class="muted"></p>
+            </div>
+          </div>
+          <div id="worker-grid" class="worker-grid"></div>
+        </section>
+        <section id="queue" class="panel queue-panel" aria-labelledby="queue-title">
+          <div class="section-heading">
+            <div>
+              <h2 id="queue-title">Hàng đợi công việc</h2>
+              <p id="queue-summary" class="muted" aria-live="polite"></p>
+            </div>
+            <div class="actions">
+              <button id="refresh" class="button" type="button">Làm mới</button>
+              <button id="samples" class="button" type="button" title="Tạo dữ liệu đầu vào mẫu cục bộ">Nạp đầu vào mẫu</button>
+              <button id="manual" class="button" type="button">Giao việc thủ công</button>
+            </div>
+          </div>
+          <div class="filters">
+            <label>Nhân viên số <select id="worker-filter"></select></label>
+            <label>Trạng thái <select id="status-filter"></select></label>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách công việc">
+            <table id="queue-table">
+              <thead><tr><th scope="col">Công việc</th><th scope="col">Nhân viên số</th><th scope="col">Trạng thái</th><th scope="col">Nguồn</th><th scope="col">Hạn xử lý</th></tr></thead>
+              <tbody id="queue-body"></tbody>
+            </table>
+          </div>
+          <p id="empty-queue" class="empty-queue" hidden></p>
+        </section>
+      </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-heading">
+      <h2 id="editor-title"></h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng" type="submit">×</button></form>
+    </div>
+    <form id="editor-form"><div id="editor-fields"></div><p id="editor-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="editor-cancel" class="button" type="button">Hủy</button><button id="editor-submit" class="button primary" type="submit">Lưu</button></div></form>
+  </dialog>
+  <dialog id="job-dialog" class="job-dialog" aria-labelledby="job-title">
+    <div class="dialog-heading">
+      <h2 id="job-title">Chi tiết công việc</h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng chi tiết" type="submit">×</button></form>
+    </div>
+    <div id="job-detail"></div>
+  </dialog>
+  <dialog id="employee-dialog" class="job-dialog" aria-labelledby="employee-title">
+    <div class="dialog-heading">
+      <h2 id="employee-title">Hồ sơ nhân viên số</h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng hồ sơ" type="submit">×</button></form>
+    </div>
+    <div id="employee-detail"></div>
+  </dialog>
+</body>
+</html>

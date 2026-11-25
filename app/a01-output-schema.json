@@ -1,0 +1,24 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["summary", "markdown", "missing_information", "evidence", "read_requests", "changes"],
+  "properties": {
+    "summary": {"type": "string", "maxLength": 4096},
+    "markdown": {"type": "string", "maxLength": 65536},
+    "missing_information": {"type": "array", "maxItems": 100, "items": {"type": "string", "maxLength": 2048}},
+    "evidence": {"type": "array", "maxItems": 100, "items": {"type": "string", "maxLength": 2048}},
+    "read_requests": {"type": "array", "maxItems": 100, "items": {"type": "string", "minLength": 1, "maxLength": 1024}},
+    "changes": {
+      "type": "array", "maxItems": 100,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["path", "base_sha256", "content"],
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 1024},
+          "base_sha256": {"type": "string", "pattern": "^([0-9a-f]{64})?$"},
+          "content": {"type": "string", "maxLength": 262144}
+        }
+      }
+    }
+  }
+}

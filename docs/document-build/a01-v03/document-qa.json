@@ -1,0 +1,130 @@
+{
+  "document": "F:\\Digital_worker\\Digital Worker Testing - DW-A01 Repo Test PR v0.3.docx",
+  "sha256": "88ee086b0360113c6ea4195057223e8bc48f589a853bd27ee7ae83c73a5c3f12",
+  "native_editable_text_and_tables": true,
+  "document_protection": false,
+  "requirements": [
+    "FR-A01-EX01",
+    "FR-A01-EX02",
+    "FR-A01-EX03",
+    "FR-A01-EX04",
+    "FR-A01-EX05",
+    "FR-A01-EX06",
+    "FR-A01-EX07",
+    "FR-A01-EX08",
+    "FR-A01-EX09",
+    "FR-A01-EX10",
+    "FR-A01-EX11",
+    "FR-A01-EX12"
+  ],
+  "test_references": [
+    {
+      "requirement": "FR-A01-EX01",
+      "path": "tests/test_teamwork.py",
+      "function": "test_story_is_designed_reviewed_and_automated_without_human_kickoff"
+    },
+    {
+      "requirement": "FR-A01-EX02",
+      "path": "tests/test_repository.py",
+      "function": "test_prepare_creates_owned_branch_and_resumes_original_base_after_commit"
+    },
+    {
+      "requirement": "FR-A01-EX03",
+      "path": "tests/test_a01_codegen.py",
+      "function": "test_tracked_index_and_initial_include_actual_framework_tests_and_product_source"
+    },
+    {
+      "requirement": "FR-A01-EX04",
+      "path": "tests/test_a01_codegen.py",
+      "function": "test_apply_validates_all_hashes_and_scopes_before_any_write"
+    },
+    {
+      "requirement": "FR-A01-EX05",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_automation_policy_validates_scope_and_command_argv"
+    },
+    {
+      "requirement": "FR-A01-EX06",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_actual_code_test_repair_commit_and_pr"
+    },
+    {
+      "requirement": "FR-A01-EX06",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_real_command_timeout_and_cancellation_are_recorded"
+    },
+    {
+      "requirement": "FR-A01-EX07",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_failed_execution_hands_real_checks_and_pr_to_a02"
+    },
+    {
+      "requirement": "FR-A01-EX08",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_autonomous_human_receipt_returns_script_to_same_pr"
+    },
+    {
+      "requirement": "FR-A01-EX08",
+      "path": "tests/test_repository.py",
+      "function": "test_revision_reuses_same_pr_and_preserves_human_body_and_title"
+    },
+    {
+      "requirement": "FR-A01-EX09",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_restart_after_patch_application_reuses_pending_changes"
+    },
+    {
+      "requirement": "FR-A01-EX09",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_restart_after_commit_before_ledger_save_keeps_commit_and_opens_pr"
+    },
+    {
+      "requirement": "FR-A01-EX09",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_lost_pr_response_reuses_exact_frozen_publication_intent"
+    },
+    {
+      "requirement": "FR-A01-EX09",
+      "path": "tests/test_repository.py",
+      "function": "test_prepare_resumes_after_clone_pause_without_reclone_or_overwriting_changes"
+    },
+    {
+      "requirement": "FR-A01-EX10",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_superseded_test_approval_blocks_handoff_before_push"
+    },
+    {
+      "requirement": "FR-A01-EX10",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_pause_or_rebind_before_publication_preserves_run_but_blocks_effect"
+    },
+    {
+      "requirement": "FR-A01-EX11",
+      "path": "tests/test_automation_execution.py",
+      "function": "test_check_logs_are_scoped_and_redacted"
+    }
+  ],
+  "missing_test_functions": [],
+  "configuration_validated_by_project_policy": true,
+  "smoke_source": "data/qa/a01-code-1170faa09e/result.json",
+  "live_github_pr_verified": false,
+  "full_suite_count_asserted": false,
+  "render": {
+    "canonical_attempt": "render_docx.py failed because Windows runtime has no soffice.exe",
+    "fallback": "Microsoft Word PDF export and bundled Poppler pdftoppm at 140 DPI",
+    "word_page_count": 5,
+    "pdf_page_count": 5,
+    "png_count": 5,
+    "all_pages_visually_inspected": [
+      "page-1.png",
+      "page-2.png",
+      "page-3.png",
+      "page-4.png",
+      "page-5.png"
+    ],
+    "visual_result": "All five pages readable with Vietnamese accents; no clipping, overlap, table overflow, broken glyphs or footer defects",
+    "status": "passed"
+  },
+  "native_paragraphs": 61,
+  "native_tables": 1
+}
