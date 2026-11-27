@@ -24,7 +24,7 @@ New-Item -ItemType Directory -Force -Path $statePath | Out-Null
 $pidPath = Join-Path $statePath "service-$Port.json"
 $errorLog = Join-Path $statePath "service-$Port.stderr.log"
 $outputLog = Join-Path $statePath "service-$Port.stdout.log"
-$uvicornArgs = "-m uvicorn app.main:create_app --factory --host 127.0.0.1 --port $Port"
+$uvicornArgs = "-m uvicorn app.main:create_app --factory --host 127.0.0.1 --port $Port --timeout-keep-alive 65"
 
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
     throw "Port $Port already has a listener. Stop the current service or use another port."
@@ -32,7 +32,7 @@ if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyCon
 $startup = @{
     FilePath = $pythonPath
     ArgumentList = $uvicornArgs
-    WorkingDirectory = $projectRoot
+    WorkingDirectory = Join-Path $projectRoot 'backend'
     WindowStyle = 'Hidden'
     RedirectStandardOutput = $outputLog
     RedirectStandardError = $errorLog

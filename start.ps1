@@ -17,12 +17,14 @@ if (!(Test-Path -LiteralPath $pythonPath)) {
     python -m venv (Join-Path $projectRoot '.venv')
     if ($LASTEXITCODE -ne 0) { throw 'Could not create Python environment.' }
 }
-& $pythonPath -m pip install -r (Join-Path $projectRoot 'requirements.txt') --quiet
+& $pythonPath -m pip install -r (Join-Path $projectRoot 'backend/requirements.txt') --quiet
 if ($LASTEXITCODE -ne 0) { throw 'Could not install dependencies.' }
-& $pythonPath -c 'from pathlib import Path; import os; from app.store import Store; p=Path(os.getenv("DW_DATA_DIR", "data")); s=Store(p/"digital-worker.sqlite3"); s.bootstrap(p)'
+& $pythonPath -c 'import sys; sys.path.insert(0,"backend"); from app.service import data_directory; from app.store import Store; p=data_directory(); s=Store(p/"digital-worker.sqlite3"); s.bootstrap(p)'
 if ($LASTEXITCODE -ne 0) { throw 'Could not initialize local accounts.' }
 $dataPath = if ($env:DW_DATA_DIR) { $env:DW_DATA_DIR } else { Join-Path $projectRoot 'data' }
+if (![IO.Path]::IsPathRooted($dataPath)) { $dataPath = Join-Path $projectRoot $dataPath }
+$dataPath = [IO.Path]::GetFullPath($dataPath)
 Write-Host ('Open http://127.0.0.1:' + $Port)
-Write-Host ('Initial admin token is in ' + (Join-Path $dataPath 'bootstrap-token.txt'))
+Write-Host ('Initial username/password are in ' + (Join-Path $dataPath 'bootstrap-login.json'))
 Write-Host 'Use Ctrl+C to stop. Existing work will be retained.'
-& $pythonPath -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port $Port
+& $pythonPath -m uvicorn app.main:create_app --factory --app-dir (Join-Path $projectRoot 'backend') --host 127.0.0.1 --port $Port --timeout-keep-alive 65

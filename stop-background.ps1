@@ -32,8 +32,9 @@ if (!$server -or $server.CreationDate.ToUniversalTime().Ticks.ToString() -ne $re
 }
 $pythonPath = Join-Path $projectRoot '.venv\Scripts\python.exe'
 $expected = '"{0}" -m uvicorn app.main:create_app --factory --host 127.0.0.1 --port {1}' -f $pythonPath, $Port
+$expectedCommands = @($expected, "$expected --timeout-keep-alive 65")
 $listener = Get-NetTCPConnection -LocalAddress 127.0.0.1 -LocalPort $Port -State Listen -OwningProcess $serverId -ErrorAction SilentlyContinue
-if ($server.CommandLine -ne $expected -or !$listener) {
+if ($server.CommandLine -notin $expectedCommands -or !$listener) {
     throw "Recorded process $serverId could not be verified for this app on port $Port."
 }
 $process = Get-Process -Id $serverId

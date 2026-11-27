@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>DW Workspace · Đội ngũ kiểm thử</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/dashboard.css">
+  <link rel="stylesheet" href="/static/workspace.css">
+  <link rel="stylesheet" href="/static/meetings.css">
+  <script src="/static/app.js" defer></script>
+  <script src="/static/dashboard.js" defer></script>
+  <script src="/static/workspace.js" defer></script>
+  <script src="/static/meetings.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Đến nội dung chính</a>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="/" aria-label="Đội ngũ nhân viên số, trang chính">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 5h6v6H4zM14 5h6v6h-6zM4 15h6v5H4zM14 15h6v5h-6z" fill="currentColor"/></svg></span>
+        <span>DW Workspace <small>Đội ngũ kiểm thử</small></span>
+      </a>
+      <div class="workspace-breadcrumb">Workspace <span>/</span> <strong id="page-label">Tổng quan</strong></div>
+      <div id="session" class="session" hidden>
+        <span class="user-avatar" aria-hidden="true">PM</span>
+        <span id="session-name"></span>
+        <button id="account-password" class="button account-button" type="button" aria-label="Đổi mật khẩu tài khoản">Đổi mật khẩu</button>
+        <button id="logout" class="button button-on-dark" type="button">Đăng xuất</button>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+    <section id="login" class="login-panel panel" aria-labelledby="login-title" hidden>
+      <div class="login-story">
+        <span class="login-eyebrow">DW WORKSPACE</span>
+        <h1 id="login-title">Đội ngũ của bạn,<br>cùng một nhịp làm việc.</h1>
+        <p>Một không gian để giao việc, kết nối bằng chứng và đưa kiểm thử đến kết quả cuối.</p>
+        <div class="login-workflow" aria-label="Cách đội ngũ làm việc"><span>01 <strong>Phân công rõ ràng</strong></span><span>02 <strong>Phối hợp đúng người</strong></span><span>03 <strong>Xác minh kết quả</strong></span></div>
+        <div class="login-orbit" aria-hidden="true"><span class="orbit-core">DW</span><i>T</i><i>L</i><i>A</i><i>P</i></div>
+        <p class="login-caption">Con người và nhân viên số, cùng một đội.</p>
+      </div>
+      <div class="login-form-panel">
+        <span class="quiet-tag">WORKSPACE CỦA BẠN</span><h2>Chào mừng trở lại</h2><p>Đăng nhập bằng tài khoản được cấp.</p>
+        <form id="login-form" method="post" action="/api/login">
+          <label for="username">Tên đăng nhập</label><input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="64" placeholder="Nhập tên đăng nhập">
+          <label for="password">Mật khẩu</label><div class="password-control"><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128" placeholder="Nhập mật khẩu"><button id="password-toggle" type="button" aria-controls="password" aria-pressed="false" aria-label="Hiện mật khẩu">Hiện</button></div>
+          <p id="login-error" class="form-error" role="alert" hidden></p>
+          <button id="login-submit" class="button primary" type="submit">Đăng nhập <span aria-hidden="true">→</span></button>
+        </form>
+        <p class="login-help">Cần tài khoản hoặc đặt lại mật khẩu? Liên hệ người quản lý workspace.</p>
+      </div>
+    </section>
+    <div id="workspace" hidden>
+      <nav class="workspace-nav" aria-label="Bàn làm việc">
+        <p class="nav-label">WORKSPACE</p>
+        <button id="dashboard-tab" class="nav-tab" type="button" aria-controls="dashboard-page" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 3.75h6.5v6.5h-6.5zM13.75 3.75h6.5v6.5h-6.5zM3.75 13.75h6.5v6.5h-6.5zM13.75 13.75h6.5v6.5h-6.5z"/></svg><span>Tổng quan</span></button>
+        <button id="team-tab" class="nav-tab" type="button" aria-controls="team-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M9 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM17 4a3 3 0 0 1 0 6m0 4a4 4 0 0 1 4 4v2"/></svg><span>Đội ngũ</span></button>
+        <button id="projects-tab" class="nav-tab" type="button" aria-controls="projects-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10H3ZM3 11h18"/></svg><span>Dự án</span></button>
+        <button id="meetings-tab" class="nav-tab" type="button" aria-controls="meetings-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4ZM8 8h8M8 12h5"/></svg><span>Cuộc họp</span></button>
+        <button id="handoffs-tab" class="nav-tab" type="button" aria-controls="handoffs-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4"/></svg><span>Phối hợp</span><span id="handoffs-count" class="inbox-count" hidden></span></button>
+        <button id="inbox-tab" class="nav-tab" type="button" aria-controls="inbox-page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><span>Thông báo</span><span id="inbox-count" class="inbox-count" hidden></span></button>
+        <div class="nav-bottom"><span class="nav-orbit" aria-hidden="true">✦</span><strong>7 nhân viên. Một đội ngũ.</strong><p>Mỗi công việc đều có người theo đến cùng.</p><button id="workflow-guide" class="text-button" type="button">Cách đội ngũ phối hợp <span aria-hidden="true">→</span></button></div>
+      </nav>
+      <section id="dashboard-page" aria-labelledby="dashboard-title">
+        <div class="workspace-heading dashboard-heading">
+          <div><p class="eyebrow">YOUR TESTING WORKSPACE</p><h1 id="dashboard-title">Tổng quan đội ngũ</h1><p class="muted">Công việc rõ ràng. Phối hợp liền mạch.</p></div>
+          <div class="actions dashboard-toolbar"><label class="sr-only" for="dashboard-project">Phạm vi dự án</label><select id="dashboard-project"><option value="">Tất cả dự án</option></select><button id="dashboard-refresh" class="button icon-button" aria-label="Làm mới tổng quan" type="button">↻</button><button id="dashboard-configure" class="button primary" type="button"><span aria-hidden="true">＋</span> Gán dự án</button></div>
+        </div>
+        <div class="dashboard-statusline"><span id="dashboard-connection" class="live-label">Đang kết nối workspace…</span><span id="dashboard-updated" class="muted"></span></div>
+        <p id="dashboard-error" class="form-error" role="alert" hidden></p>
+        <div id="dashboard-metrics" class="dashboard-metrics" aria-label="Tình hình công việc" aria-live="polite"></div>
+        <div class="dashboard-primary-grid">
+          <section class="glass-panel cycle-panel" aria-labelledby="cycle-title">
+            <div class="section-heading"><div><p class="eyebrow">CÙNG ĐƯA CÔNG VIỆC ĐẾN KẾT QUẢ</p><h2 id="cycle-title">Vòng phối hợp của đội ngũ</h2></div><span class="quiet-tag">7 Digital Workers</span></div>
+            <div class="cycle-input"><span class="source-mark" aria-hidden="true">⌘</span><span><strong>Nguồn GitHub chỉ đọc</strong><small>Issues · Code · CI evidence</small></span><span class="cycle-input-arrow" aria-hidden="true">→</span><button class="flow-context" id="flow-strategy" type="button"><span class="mini-role" data-worker="DW-M01">M</span><span><strong>M01</strong> Phạm vi & rủi ro</span></button></div>
+            <ol id="team-flow" class="team-flow" aria-label="Thiết kế, review, triển khai và phân tích kết quả"></ol>
+            <div class="cycle-return"><span aria-hidden="true">↶</span><span>Chưa đạt → phản hồi có bằng chứng → sửa và kiểm tra lại</span><span aria-hidden="true">↵</span></div>
+            <div class="cycle-foot"><button class="flow-context" id="flow-bug" type="button"><span class="mini-role" data-worker="DW-T02">B</span><span><strong>T02</strong> Bug sản phẩm → L01 → người xử lý</span></button><button class="flow-context" id="flow-reporter" type="button"><span class="mini-role" data-worker="DW-P01">P</span><span><strong>P01</strong> Theo dõi đến khi xác minh</span></button></div>
+            <p class="cycle-caption"><span class="small-check" aria-hidden="true">✓</span> Testing trong workspace · Kết quả xuất báo cáo · Xác minh theo bằng chứng.</p>
+          </section>
+          <section class="glass-panel attention-panel" aria-labelledby="attention-title"><div class="section-heading"><h2 id="attention-title">Cần bạn xử lý</h2><span id="attention-count" class="count-dot">—</span></div><p class="muted panel-description">Đúng người, đúng thời điểm.</p><div id="dashboard-attention"></div><button id="dashboard-handoffs" class="text-button panel-footer-link" type="button">Xem các bàn giao <span aria-hidden="true">→</span></button></section>
+        </div>
+        <section class="dashboard-team" aria-labelledby="dashboard-team-title"><div class="section-heading"><div><h2 id="dashboard-team-title">Đồng nghiệp số của bạn</h2><p class="muted" id="dashboard-team-summary">Đang đọc phân công…</p></div><button id="dashboard-team-link" class="text-button" type="button">Xem đội ngũ <span aria-hidden="true">→</span></button></div><div id="dashboard-people" class="dashboard-people"></div></section>
+        <div class="dashboard-secondary-grid">
+          <section class="glass-panel cases-panel" aria-labelledby="cases-title"><div class="section-heading"><div><h2 id="cases-title">Công việc đang theo dõi</h2><p class="muted" id="dashboard-case-summary">Mỗi hồ sơ giữ xuyên suốt một vấn đề.</p></div><button id="dashboard-sync" class="button" type="button">Đọc GitHub</button></div><div class="case-filters"><div id="case-view-controls" class="segmented-control" aria-label="Lọc hồ sơ"><button type="button" data-view="open" aria-pressed="true">Đang mở</button><button type="button" data-view="all" aria-pressed="false">Tất cả</button></div><label class="dashboard-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span class="sr-only">Tìm hồ sơ công việc</span><input id="dashboard-search" type="search" placeholder="Tìm công việc…" autocomplete="off"><kbd>Ctrl K</kbd></label></div><div id="dashboard-cases"></div></section>
+          <section class="glass-panel activity-panel" aria-labelledby="activity-title"><div class="section-heading"><h2 id="activity-title">Nhịp hoạt động</h2><span class="activity-live"><span></span> Trực tiếp</span></div><p class="muted panel-description">Từ công việc và phản hồi thực tế.</p><ol id="dashboard-activity" class="activity-timeline"></ol></section>
+        </div>
+        <footer class="dashboard-footer"><span>DW Workspace <span aria-hidden="true">·</span> Con người và nhân viên số, cùng một đội.</span><span id="dashboard-profile"></span></footer>
+      </section>
+      <section id="team-page" aria-labelledby="team-title" hidden>
+        <div class="workspace-heading team-heading"><div><p class="eyebrow">CON NGƯỜI & NHÂN VIÊN SỐ</p><h1 id="team-title">Đội ngũ của bạn</h1><p id="team-summary" class="muted" aria-live="polite"></p></div><div class="actions"><button id="refresh-team" class="button" type="button">↻ Làm mới</button><button id="team-assign" class="button primary" type="button">＋ Bổ nhiệm vào dự án</button></div></div>
+        <div id="team-stats" class="screen-stats" aria-label="Tình hình đội ngũ"></div>
+        <div class="screen-toolbar glass-panel"><label class="screen-search"><span aria-hidden="true">⌕</span><span class="sr-only">Tìm nhân viên số</span><input id="team-search" type="search" placeholder="Tìm tên, vai trò hoặc dự án…" autocomplete="off"></label><label class="filter-inline">Trạng thái<select id="team-state-filter"><option value="">Tất cả trạng thái</option><option value="available">Sẵn sàng</option><option value="working">Đang làm việc</option><option value="waiting">Chờ phản hồi</option><option value="onboarding">Chờ bổ nhiệm</option></select></label></div>
+        <div class="directory-labels" aria-hidden="true"><span>THÀNH VIÊN</span><span>DỰ ÁN & CÔNG VIỆC</span><span>KHỐI LƯỢNG</span></div><div id="employee-grid" class="employee-grid"></div><p id="team-empty" class="panel empty" hidden>Không có thành viên phù hợp. Thử tên hoặc trạng thái khác.</p>
+      </section>
+      <section id="handoffs-page" aria-labelledby="handoffs-title" hidden>
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">BÀN GIAO & TIẾP NHẬN</p><h1 id="handoffs-title">Phối hợp với đồng nghiệp</h1>
+            <p class="muted">DW tự xử lý và bàn giao theo bổ nhiệm. Theo dõi phần việc tiếp theo hoặc tiếp nhận việc được giao cho bạn.</p>
+          </div>
+          <button id="refresh-handoffs" class="button" type="button">Làm mới</button>
+        </div>
+        <div id="handoff-stats" class="screen-stats" aria-label="Tình hình bàn giao"></div>
+        <div class="filters handoff-filters screen-toolbar glass-panel">
+          <label class="screen-search"><span aria-hidden="true">⌕</span><span class="sr-only">Tìm bàn giao</span><input id="handoff-search" type="search" placeholder="Tìm bàn giao hoặc người nhận…" autocomplete="off"></label>
+          <label>Dự án <select id="handoff-project-filter"><option value="">Tất cả dự án</option></select></label>
+          <label>Phần việc <select id="handoff-view-filter"><option value="open">Đang phối hợp</option><option value="mine">Cần tôi xử lý</option><option value="all">Tất cả bàn giao</option></select></label>
+        </div>
+        <p id="handoffs-summary" class="muted handoff-summary" role="status">Đang tải bàn giao…</p>
+        <ul id="handoffs-list" class="handoff-list"></ul>
+        <p id="handoffs-empty" class="panel empty" hidden></p>
+      </section>
+      <section id="meetings-page" aria-labelledby="meetings-title" hidden>
+        <div id="meeting-directory">
+          <div class="workspace-heading"><div><p class="eyebrow">TRAO ĐỔI CÙNG ĐỘI NGŨ</p><h1 id="meetings-title">Cuộc họp</h1><p class="muted">Cùng xem bằng chứng, thảo luận và thống nhất bước tiếp theo.</p></div><div class="actions"><button id="meetings-refresh" class="button" type="button">↻ Làm mới</button><button id="meeting-create" class="button primary" type="button">＋ Tạo cuộc họp</button></div></div>
+          <div class="screen-toolbar glass-panel meeting-filters"><label class="screen-search"><span aria-hidden="true">⌕</span><span class="sr-only">Tìm cuộc họp</span><input id="meeting-search" type="search" placeholder="Tìm chủ đề hoặc nội dung…" autocomplete="off"></label><label class="filter-inline">Dự án<select id="meeting-project-filter"><option value="">Tất cả dự án</option></select></label><label class="filter-inline">Trạng thái<select id="meeting-state-filter"><option value="">Tất cả</option><option value="active">Đang mở</option><option value="concluded">Đã kết thúc</option></select></label></div>
+          <p id="meetings-summary" class="meeting-directory-summary muted" role="status">Đang tải cuộc họp…</p><div id="meeting-list" class="meeting-list"></div>
+          <div id="meetings-empty" class="panel screen-empty" hidden><span class="meeting-empty-mark" aria-hidden="true">☷</span><h2 id="meetings-empty-title">Một cuộc trao đổi, bước tiếp theo rõ ràng</h2><p id="meetings-empty-copy">Tạo cuộc họp trong dự án và mời các DW đang được bổ nhiệm để bắt đầu.</p></div>
+        </div>
+        <p id="meetings-error" class="form-error" role="alert" hidden></p>
+        <div id="meeting-room" hidden>
+          <button id="meeting-back" class="text-button meeting-back" type="button">← Tất cả cuộc họp</button>
+          <div class="workspace-heading meeting-room-heading"><div><p id="meeting-room-project" class="eyebrow"></p><h1 id="meeting-room-title"></h1><p id="meeting-room-meta" class="muted"></p></div><div class="actions"><span id="meeting-room-state" class="meeting-state"></span><button id="meeting-next-round" class="button primary" type="button">Bắt đầu vòng trao đổi</button><button id="meeting-conclude" class="button" type="button">Chốt biên bản</button></div></div>
+          <section aria-labelledby="meeting-people-title" class="meeting-people-section"><div class="section-heading"><h2 id="meeting-people-title">Đội ngũ trong cuộc họp</h2><span class="meeting-text-mode">Trao đổi bằng văn bản</span></div><div id="meeting-participants" class="meeting-participants"></div></section>
+          <div class="meeting-room-grid"><section class="glass-panel meeting-conversation" aria-labelledby="meeting-transcript-title"><div class="section-heading"><h2 id="meeting-transcript-title">Cuộc trao đổi</h2><span id="meeting-round-count" class="quiet-tag"></span></div><p id="meeting-round-status" class="meeting-round-status" role="status"></p><ol id="meeting-transcript" class="meeting-transcript" aria-label="Lịch sử trao đổi"></ol><div id="meeting-transcript-empty" class="meeting-transcript-empty"><p>Chưa có lời nhắn nào.</p><span>Thêm bối cảnh cho đội ngũ hoặc bắt đầu vòng trao đổi đầu tiên.</span></div><p id="meeting-new-message" class="sr-only" aria-live="polite"></p><form id="meeting-chat-form" class="meeting-chat-form"><label for="meeting-chat">Lời nhắn của bạn</label><textarea id="meeting-chat" name="text" rows="3" maxlength="6000" required placeholder="Chia sẻ bối cảnh, đặt câu hỏi hoặc phản hồi…"></textarea><div class="meeting-chat-footer"><span id="meeting-chat-hint">Ctrl + Enter để gửi</span><button id="meeting-chat-send" class="button primary" type="submit">Gửi lời nhắn <span aria-hidden="true">↑</span></button></div></form><p id="meeting-chat-error" class="form-error" role="alert" hidden></p></section><aside class="meeting-context"><section class="glass-panel meeting-agenda"><p class="eyebrow">MỤC TIÊU CHUNG</p><h2>Nội dung cuộc họp</h2><p id="meeting-room-agenda" class="meeting-preserve"></p><div class="meeting-process-note"><strong>Mỗi vòng, một góc nhìn từ mỗi DW.</strong><p>Chủ trì bắt đầu từng vòng. Đề xuất được rà soát trong biên bản trước khi giao việc.</p></div></section><section id="meeting-outcome" class="glass-panel meeting-outcome"><div class="section-heading"><h2>Biên bản & bước tiếp theo</h2><button id="meeting-edit-minutes" class="text-button" type="button">Chỉnh sửa</button></div><div id="meeting-minutes-preview"></div></section></aside></div>
+        </div>
+      </section>
+      <section id="inbox-page" aria-labelledby="inbox-title" hidden>
+        <div class="workspace-heading"><div><p class="eyebrow">CẬP NHẬT DÀNH CHO BẠN</p><h1 id="inbox-title">Hộp thông báo</h1><p id="inbox-summary" class="muted" role="status"></p></div><button id="refresh-inbox" class="button" type="button">↻ Làm mới</button></div>
+        <div class="screen-toolbar glass-panel"><div id="inbox-filters" class="segmented-control" role="group" aria-label="Lọc thông báo"><button type="button" data-filter="all" aria-pressed="true">Tất cả</button><button type="button" data-filter="unread" aria-pressed="false">Chưa đọc</button><button type="button" data-filter="read" aria-pressed="false">Đã đọc</button></div><label class="screen-search"><span aria-hidden="true">⌕</span><span class="sr-only">Tìm thông báo</span><input id="inbox-search" type="search" placeholder="Tìm nội dung hoặc dự án…" autocomplete="off"></label></div>
+        <ul id="inbox-list" class="inbox-list"></ul><div id="inbox-empty" class="panel screen-empty" hidden><span class="empty-symbol" aria-hidden="true">✓</span><h2>Hộp thông báo đã gọn gàng</h2><p>Thông báo mới và công việc cần phản hồi sẽ xuất hiện tại đây.</p></div>
+      </section>
+      <section id="projects-page" aria-labelledby="projects-title" hidden>
+      <div class="workspace-heading">
+        <div>
+          <p class="eyebrow">DANH MỤC DỰ ÁN</p><h1 id="projects-title">Dự án kiểm thử</h1>
+          <p id="health" class="muted"></p>
+        </div>
+        <div id="project-actions" class="actions">
+          <label id="switch-project">Dự án hiện tại <select id="project-select"></select></label>
+          <button id="projects-assign" class="button" type="button">Bổ nhiệm nhiều dự án</button>
+          <button id="new-project" class="button primary" type="button">Tạo dự án</button>
+        </div>
+      </div>
+      <section id="portfolio" aria-label="Danh mục dự án"><div id="portfolio-stats" class="screen-stats"></div><div id="portfolio-grid" class="portfolio-grid"></div><p id="portfolio-error" class="form-error" hidden></p></section>
+      <section id="empty-project" class="panel empty" hidden>
+        <h2>Chưa có dự án</h2>
+        <p id="empty-text"></p>
+        <button id="empty-create" class="button primary" type="button">Tạo dự án đầu tiên</button>
+      </section>
+      <div id="project-content" hidden>
+        <div class="selected-project-heading"><span class="eyebrow">DỰ ÁN ĐANG CHỌN</span><strong id="selected-project-name"></strong></div>
+        <nav id="project-subtabs" class="section-nav" role="tablist" aria-label="Nội dung dự án">
+          <button id="project-overview-tab" type="button" role="tab" aria-selected="true" aria-controls="overview" data-section="overview">Tổng quan</button>
+          <button id="project-workers-tab" type="button" role="tab" aria-selected="false" aria-controls="workers" data-section="workers" tabindex="-1">Bổ nhiệm</button>
+          <button id="project-queue-tab" type="button" role="tab" aria-selected="false" aria-controls="queue" data-section="queue" tabindex="-1">Công việc</button>
+        </nav>
+        <section id="overview" role="tabpanel" tabindex="0" aria-labelledby="project-overview-tab" class="panel project-panel">
+          <div class="section-heading">
+            <div>
+              <h2 id="project-name"></h2>
+              <p id="repository" class="muted"></p>
+            </div>
+            <div class="actions">
+              <button id="edit-project" class="button" type="button">Sửa cấu hình</button>
+              <button id="sync" class="button" type="button">Kiểm tra GitHub ngay</button>
+            </div>
+          </div>
+          <p id="sync-state" class="muted"></p>
+          <p id="github-mode-state" class="mode-note"></p>
+          <section class="report-section" aria-labelledby="framework-title">
+            <h3 id="framework-title">Framework kiểm thử · Nhận diện tự động</h3>
+            <p id="framework-state" class="muted" role="status">Đang chờ khảo sát repo…</p>
+            <details id="framework-details" class="detail-block" hidden><summary>Căn cứ và kết luận khảo sát</summary><pre id="framework-evidence" class="formatted"></pre></details>
+          </section>
+          <p id="sync-error" class="form-error" hidden></p>
+          <section id="project-reports" class="report-section" aria-labelledby="project-reports-title">
+            <div class="section-heading"><h3 id="project-reports-title">Báo cáo kiểm thử</h3><a id="project-reports-download" class="button" download hidden>Tải bộ báo cáo ZIP</a></div>
+            <p id="project-reports-state" class="muted" role="status">Đang tải báo cáo…</p>
+            <p class="muted">Kết quả được lưu tự động theo công việc và phiên bản. Bản nháp, kết quả test và xác minh hồ sơ được ghi riêng.</p>
+          </section>
+          <div class="team-coordination">
+            <div class="section-heading">
+              <div><h3>Phối hợp trong đội</h3><p id="team-autonomy-state" class="muted"></p></div>
+              <button id="project-handoffs" class="button" type="button">Xem bàn giao</button>
+            </div>
+            <dl id="team-route-summary" class="route-summary"></dl>
+          </div>
+          <p id="bug-handoff-state" class="muted"></p>
+          <p id="automation-state" class="muted"></p>
+          <p id="review-policy-state" class="muted"></p>
+          <section id="actions-monitor" aria-labelledby="actions-title">
+            <div class="actions-heading">
+              <h3 id="actions-title">DW-A02 · GitHub Actions</h3>
+              <span id="actions-status" class="badge"></span>
+            </div>
+            <p id="actions-watch-meta" class="muted"></p>
+            <p id="actions-watch-error" class="form-error" hidden></p>
+            <p id="actions-empty" class="muted" hidden>Chưa ghi nhận run nào.</p>
+            <details id="actions-recent" class="detail-block" hidden>
+              <summary id="actions-runs-title">Run gần đây</summary>
+              <ul id="actions-runs" class="actions-run-list"></ul>
+            </details>
+          </section>
+          <div id="metrics" class="metrics"></div>
+        </section>
+        <section id="workers" role="tabpanel" tabindex="0" aria-labelledby="project-workers-tab" hidden>
+          <div class="section-heading">
+            <div>
+              <h2 id="workers-title">Bổ nhiệm nhân viên số</h2>
+              <p id="worker-summary" class="muted"></p>
+            </div><button id="project-assign" class="button primary" type="button">＋ Bổ nhiệm nhiều DW</button>
+          </div>
+          <div id="worker-grid" class="worker-grid"></div>
+        </section>
+        <section id="queue" class="panel queue-panel" role="tabpanel" tabindex="0" aria-labelledby="project-queue-tab" hidden>
+          <div class="section-heading">
+            <div>
+              <h2 id="queue-title">Hàng đợi công việc</h2>
+              <p id="queue-summary" class="muted" aria-live="polite"></p>
+            </div>
+            <div class="actions">
+              <button id="refresh" class="button" type="button">Làm mới</button>
+              <button id="samples" class="button" type="button" title="Tạo dữ liệu đầu vào mẫu cục bộ">Nạp đầu vào mẫu</button>
+              <button id="manual" class="button" type="button">Giao việc thủ công</button>
+            </div>
+          </div>
+          <div class="filters">
+            <label>Nhân viên số <select id="worker-filter"></select></label>
+            <label>Trạng thái <select id="status-filter"></select></label>
+          </div>
+          <div class="table-scroll" tabindex="0" role="region" aria-label="Danh sách công việc">
+            <table id="queue-table">
+              <thead><tr><th scope="col">Công việc</th><th scope="col">Nhân viên số</th><th scope="col">Trạng thái</th><th scope="col">Nguồn</th><th scope="col">Hạn xử lý</th></tr></thead>
+              <tbody id="queue-body"></tbody>
+            </table>
+          </div>
+          <p id="empty-queue" class="empty-queue" hidden></p>
+        </section>
+      </div>
+      </section>
+    </div>
+  </main>
+  <dialog id="editor" aria-labelledby="editor-title">
+    <div class="dialog-heading">
+      <h2 id="editor-title"></h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng" type="submit">×</button></form>
+    </div>
+    <form id="editor-form" method="post"><div id="editor-fields"></div><p id="editor-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="editor-cancel" class="button" type="button">Hủy</button><button id="editor-submit" class="button primary" type="submit">Lưu</button></div></form>
+  </dialog>
+  <dialog id="job-dialog" class="job-dialog" aria-labelledby="job-title">
+    <div class="dialog-heading">
+      <h2 id="job-title">Chi tiết công việc</h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng chi tiết" type="submit">×</button></form>
+    </div>
+    <div id="job-detail"></div>
+  </dialog>
+  <dialog id="employee-dialog" class="job-dialog" aria-labelledby="employee-title">
+    <div class="dialog-heading">
+      <h2 id="employee-title">Hồ sơ nhân viên số</h2>
+      <form method="dialog"><button class="button close" aria-label="Đóng hồ sơ" type="submit">×</button></form>
+    </div>
+    <div id="employee-detail"></div>
+  </dialog>
+  <dialog id="case-dialog" class="job-dialog" aria-labelledby="case-title"><div class="dialog-heading"><h2 id="case-title">Hồ sơ công việc</h2><form method="dialog"><button class="button close" aria-label="Đóng hồ sơ công việc" type="submit">×</button></form></div><div id="case-detail"></div></dialog>
+  <dialog id="password-dialog" aria-labelledby="password-title"><div class="dialog-heading"><div><p class="eyebrow">TÀI KHOẢN CỦA BẠN</p><h2 id="password-title">Đổi mật khẩu</h2></div><form method="dialog"><button class="button close" aria-label="Đóng đổi mật khẩu">×</button></form></div><form id="password-form" class="standalone-form" method="post" action="/api/account/password"><p class="muted">Mật khẩu mới cần từ 12 đến 128 ký tự. Sau khi đổi, các phiên đăng nhập cũ sẽ kết thúc.</p><label class="field">Mật khẩu hiện tại<input id="current-password" name="current_password" type="password" autocomplete="current-password" required maxlength="128"></label><label class="field">Mật khẩu mới<input id="new-password" name="new_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><label class="field">Nhập lại mật khẩu mới<input id="confirm-password" name="confirm_password" type="password" autocomplete="new-password" required minlength="12" maxlength="128"></label><p id="password-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="password-cancel" class="button" type="button">Hủy</button><button id="password-submit" class="button primary" type="submit">Lưu mật khẩu</button></div></form></dialog>
+  <dialog id="batch-dialog" class="batch-dialog" aria-labelledby="batch-title"><div class="dialog-heading"><div><p class="eyebrow">PHÂN CÔNG ĐỘI NGŨ</p><h2 id="batch-title">Bổ nhiệm vào nhiều dự án</h2></div><form method="dialog"><button class="button close" aria-label="Đóng bổ nhiệm">×</button></form></div><form id="batch-form" class="standalone-form" method="post" action="/api/assignments/bulk"><p class="muted">Chọn dự án và nhân viên số, sau đó chỉ định những người chịu trách nhiệm chung.</p><div class="batch-selection"><fieldset><legend>1. Dự án <span id="batch-project-count" class="quiet-tag">0 / 20</span></legend><div id="batch-projects" class="selection-list"></div></fieldset><fieldset><legend>2. Nhân viên số <span id="batch-worker-count" class="quiet-tag">0 / 7</span></legend><div id="batch-workers" class="selection-list"></div></fieldset></div><section class="batch-accountability"><h3>3. Người chịu trách nhiệm & SLA</h3><p class="muted field-hint">Chỉ hiển thị người có vai trò phù hợp trong tất cả dự án được chọn.</p><div id="batch-roles" class="form-grid"></div></section><section id="batch-review" class="batch-review" aria-live="polite"></section><p id="batch-error" class="form-error" role="alert" hidden></p><div class="dialog-actions"><button id="batch-cancel" class="button" type="button">Hủy</button><button id="batch-submit" class="button primary" type="submit" disabled>Xác nhận bổ nhiệm</button></div></form></dialog>
+  <dialog id="meeting-create-dialog" class="meeting-dialog" aria-labelledby="meeting-create-title"><div class="dialog-heading"><div><p class="eyebrow">CÙNG ĐỘI NGŨ LÀM RÕ VẤN ĐỀ</p><h2 id="meeting-create-title">Tạo cuộc họp</h2></div><button id="meeting-create-close" class="button close" aria-label="Đóng tạo cuộc họp" type="button">×</button></div><form id="meeting-create-form" class="meeting-dialog-form"><div class="meeting-dialog-body"><label class="field">Dự án<select id="meeting-create-project" name="project_id" required></select></label><label class="field">Chủ đề<input id="meeting-create-topic" name="title" maxlength="180" required placeholder="Đội ngũ cần cùng nhau quyết định điều gì?"></label><label class="field">Nội dung & mục tiêu<textarea id="meeting-create-agenda" name="agenda" rows="4" maxlength="6000" required placeholder="Bối cảnh, câu hỏi cần thảo luận và kết quả mong muốn…"></textarea></label><fieldset class="meeting-invite-fieldset"><legend>Mời nhân viên số <span id="meeting-selection-count" class="quiet-tag">0 đã chọn</span></legend><p class="field-hint">Chỉ DW đang hoạt động trong dự án này có thể tham gia.</p><div id="meeting-create-participants" class="meeting-invite-list"></div></fieldset><p id="meeting-create-error" class="form-error" role="alert" hidden></p></div><div class="meeting-dialog-footer"><button id="meeting-create-cancel" class="button" type="button">Hủy</button><button id="meeting-create-submit" class="button primary" type="submit" disabled>Tạo phòng họp</button></div></form></dialog>
+  <dialog id="meeting-minutes-dialog" class="meeting-dialog meeting-minutes-dialog" aria-labelledby="meeting-minutes-title"><div class="dialog-heading"><div><p class="eyebrow">TỪ TRAO ĐỔI ĐẾN CAM KẾT</p><h2 id="meeting-minutes-title">Rà soát biên bản</h2></div><button id="meeting-minutes-close" class="button close" aria-label="Đóng biên bản" type="button">×</button></div><form id="meeting-minutes-form" class="meeting-dialog-form"><div class="meeting-dialog-body"><p id="meeting-minutes-note" class="meeting-form-note"></p><label class="field">Biên bản cuộc họp<textarea id="meeting-minutes-text" name="minutes" rows="6" maxlength="16000" required placeholder="Tóm tắt nội dung, bằng chứng, điểm đã thống nhất và câu hỏi còn mở…"></textarea></label><label class="field">Các quyết định đã thống nhất<textarea id="meeting-decisions-text" name="decisions" rows="3" maxlength="8000" placeholder="Mỗi dòng là một quyết định đã được bạn rà soát."></textarea><span class="field-hint">Ý kiến của DW chỉ trở thành quyết định khi chủ trì ghi nhận tại đây.</span></label><section class="meeting-action-section"><div class="section-heading"><div><h3>Việc cần làm sau cuộc họp</h3><p class="field-hint">Mỗi việc cần người nhận, hạn hoàn thành và xác nhận riêng.</p></div><button id="meeting-action-add" class="button" type="button">＋ Thêm việc</button></div><div id="meeting-action-rows" class="meeting-action-rows"></div><p id="meeting-actions-empty" class="muted field-hint">Chưa có việc được giao. Có thể kết thúc cuộc họp mà không tạo công việc mới.</p><p class="field-hint">Việc giao cho DW sẽ vào hàng đợi theo bổ nhiệm và quy tắc duyệt của dự án.</p></section><label class="check-field meeting-final-confirm"><input id="meeting-conclusion-confirm" type="checkbox">Tôi đã rà soát biên bản, các quyết định và những việc được giao.</label><p id="meeting-minutes-error" class="form-error" role="alert" hidden></p></div><div class="meeting-dialog-footer"><button id="meeting-minutes-cancel" class="button" type="button">Đóng</button><button id="meeting-minutes-save" class="button" type="button">Lưu bản nháp</button><button id="meeting-minutes-submit" class="button primary" type="submit">Xác nhận & kết thúc</button></div></form></dialog>
+</body>
+</html>

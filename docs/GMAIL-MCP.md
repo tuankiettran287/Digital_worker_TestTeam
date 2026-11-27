@@ -21,7 +21,7 @@ Chưa cần cố định mailbox lúc triển khai code. Khi có mailbox pilot:
 Ví dụ đường dẫn minh họa dưới đây không chứa tài khoản hoặc credential thật:
 
 ```powershell
-.venv\Scripts\python.exe -m app.gmail_setup authorize --client-file C:/DW-secrets/gmail-client.oauth.json --token-file C:/DW-secrets/gmail.token.json
+.\dw.ps1 -m app.gmail_setup authorize --client-file C:/DW-secrets/gmail-client.oauth.json --token-file C:/DW-secrets/gmail.token.json
 ```
 
 ```dotenv
@@ -33,12 +33,12 @@ DW_MAIL_TIMEOUT_SECONDS=20
 ```
 
 ```powershell
-.venv\Scripts\python.exe -m app.gmail_setup check
-.venv\Scripts\python.exe -m app.worker_cli --actor admin set-email --user lead --email <email-của-lead>
-.venv\Scripts\python.exe -m app.worker_cli --actor admin set-github-login --user lead --login <github-username-của-lead>
+.\dw.ps1 -m app.gmail_setup check
+.\dw.ps1 -m app.worker_cli --actor admin set-email --user lead --email <email-của-lead>
+.\dw.ps1 -m app.worker_cli --actor admin set-github-login --user lead --login <github-username-của-lead>
 .\stop-worker.ps1
 .\start-worker.ps1
-.venv\Scripts\python.exe -m app.worker_cli --actor admin mail status
+.\dw.ps1 -m app.worker_cli --actor admin mail status
 ```
 
 `check` không gửi thư. Google refresh token cho phép chạy nền; quyền bị thu hồi hoặc cấu hình OAuth hết hiệu lực sẽ đưa thông báo về trạng thái chờ cấu hình. Với OAuth External ở Testing, refresh token có thể hết hạn sau 7 ngày; cấu hình trạng thái ứng dụng phù hợp khi đưa vào sử dụng lâu dài. Xem [OAuth offline access](https://developers.google.com/identity/protocols/oauth2/web-server#offline) và [refresh token expiration](https://developers.google.com/identity/protocols/oauth2#expiration).
@@ -68,9 +68,9 @@ Mất kết nối sau send intent tạo trạng thái `uncertain`. Không tự r
 Các lệnh cụ thể và tham số có thể xem bằng:
 
 ```powershell
-.venv\Scripts\python.exe -m app.gmail_setup --help
-.venv\Scripts\python.exe -m app.gmail_setup resolve --help
-.venv\Scripts\python.exe -m app.worker_cli --actor admin mail status
+.\dw.ps1 -m app.gmail_setup --help
+.\dw.ps1 -m app.gmail_setup resolve --help
+.\dw.ps1 -m app.worker_cli --actor admin mail status
 ```
 
 Không xóa ledger để ép gửi lại. Không có bảo đảm exactly-once qua mạng khi provider không hỗ trợ idempotency key; giữ uncertain là cách tránh gửi trùng ngoài ý muốn.

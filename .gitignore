@@ -15,5 +15,7 @@ playwright-output/
 credentials.json
 client_secret*.json
 token.json
+bootstrap-login.json
+bootstrap-token.txt
 *.oauth.json
 *.token.json
